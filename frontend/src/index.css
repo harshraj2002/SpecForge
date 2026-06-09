@@ -1,0 +1,21 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom scrollbar for dark theme */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #111827; }
+::-webkit-scrollbar-thumb { background: #374151; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #4b5563; }
+
+/* Smooth scrolling */
+html { scroll-behavior: smooth; }
+
+/* Prose code blocks in markdown */
+.prose pre {
+  @apply bg-gray-900 border border-gray-700 rounded-lg overflow-x-auto;
+  padding: 1rem !important;
+}
+.prose code {
+  @apply text-sm font-mono;
+}

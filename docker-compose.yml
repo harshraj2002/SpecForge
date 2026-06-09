@@ -1,0 +1,35 @@
+version: '3.9'
+
+services:
+  # ─── Backend (FastAPI) ──────────────────────────────────────────────────────
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app              # Hot reload in development
+      - specforge-db:/app/data      # Persist SQLite database
+    environment:
+      - DATABASE_URL=sqlite+aiosqlite:///./data/specforge.db
+      - OLLAMA_BASE_URL=http://host.docker.internal:11434
+      - CORS_ORIGINS=["http://localhost:5173","http://localhost:80","http://frontend"]
+    extra_hosts:
+      - "host.docker.internal:host-gateway"  # Allows container to reach host Ollama
+    restart: unless-stopped
+
+  # ─── Frontend (React + Vite) ────────────────────────────────────────────────
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  specforge-db:
+    driver: local
