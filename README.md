@@ -1,4 +1,4 @@
-# ⚡ SpecForge — AI-Powered Spec-to-Code Generator
+# SpecForge — AI-Powered Spec-to-Code Generator
 
 > Transform a plain-English project idea into complete software specifications,
 > architecture diagrams, database schemas, REST API definitions, folder structures,
